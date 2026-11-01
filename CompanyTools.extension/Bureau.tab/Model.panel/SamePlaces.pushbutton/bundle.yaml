@@ -1,0 +1,16 @@
+# title/tooltip are localised by a dictionary of language codes, and the
+# en_us key is mandatory as the last resort: without a match pyRevit gets
+# None instead of text (see tools/validate_manifests.py).
+#
+# min_revit_version is 2024: categories are looked up by a 64-bit ElementId.
+title:
+  en_us: Same Places
+tooltip:
+  en_us: >
+    Finds the elements standing at the same places on another floor (same
+    category, type, X and Y) and saves them as a selection set. Run it
+    outside Edit Group, then use Manage > Selection > Load inside the group.
+author: BIM team
+min_revit_version: "2024"
+engine:
+  clean: true

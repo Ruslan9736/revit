@@ -1,0 +1,31 @@
+# Development tool configuration.
+#
+# Note: this file does NOT make the repository an installable package. The
+# extension code is run by the pyRevit engine directly from *.extension folders;
+# pyproject is only for linters and formatters, which run on ordinary CPython.
+
+[tool.black]
+line-length = 88
+# Buttons on the IronPython 2.7 engine do not understand Python 3.8+ syntax, so
+# black must not rewrite code into constructs newer than the target version.
+target-version = ["py37"]
+extend-exclude = '''
+/(
+    public
+  | resources
+  | dist
+  | themes
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+# Without this isort treats company_lib as third-party (it is not in
+# site-packages) and puts it in one block with pyrevit — the import order then
+# jumps between developer machines and CI.
+known_first_party = ["company_lib"]
+# pyrevit and Autodesk.* exist only inside Revit, but to isort they are ordinary
+# third-party dependencies — fixed explicitly so the blocks do not swap places.
+known_third_party = ["pyrevit", "Autodesk", "System"]
+skip_glob = ["public/*", "resources/*", "dist/*", "themes/*"]

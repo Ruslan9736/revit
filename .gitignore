@@ -1,0 +1,28 @@
+# === IDE ===
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# === System files ===
+*.log
+.DS_Store
+Thumbs.db
+*.local
+*.bak
+*.tmp
+
+# === Python ===
+# pyRevit runs script.py on its own engine, but linters and tests run on
+# ordinary CPython and leave artefacts behind.
+**/__pycache__/
+*.pyc
+**/.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === pyRevit release archives ===
+# Built locally or in CI by tools/package_extensions.py; never committed
+# to the repository.
+dist/

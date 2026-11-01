@@ -1,0 +1,9 @@
+{
+  "name": "CompanyTools",
+  "description": "Office automation tools on the Revit ribbon.",
+  "author": "BIM team",
+  "version": "1.0.0",
+  "rocket_mode_compatible": true,
+  "supported_revit_versions": ["2021", "2022", "2023", "2024", "2025", "2026", "2027"],
+  "min_pyrevit_version": "5.0"
+}

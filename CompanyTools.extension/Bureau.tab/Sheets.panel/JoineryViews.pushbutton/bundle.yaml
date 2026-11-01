@@ -1,0 +1,28 @@
+# title/tooltip are localised by a dictionary of language codes, and the
+# en_us key is mandatory as the last resort: without a match pyRevit gets
+# None instead of text (see tools/validate_manifests.py).
+#
+# context is deliberately not set. "selection" would grey the button out
+# until something is selected, while the tool is just as happy to ask the
+# user to click the elements — see _select_elements in script.py.
+#
+# The button is named after what the office draws with it — joinery:
+# fitted furniture, counters, cupboards. The rule behind it is not
+# joinery-specific (company_lib.element_views works for any loadable
+# family instance), so the library keeps the general name and the button
+# the working one.
+title:
+  en_us: Joinery Views
+tooltip:
+  en_us: >
+    Creates the drawing set for every selected element: two sections
+    (longitudinal and cross), an elevation from each free side, one
+    callout covering it in plan and a 3D view. The views are named after
+    the element, so each set stays together in the project browser. View
+    templates are chosen once for the whole batch. Works with loadable
+    family instances; the plan is shown for confirmation before the model
+    is changed.
+author: BIM team
+min_revit_version: "2021"
+engine:
+  clean: true

@@ -1,0 +1,17 @@
+# title/tooltip are localised by a dictionary of language codes, and the
+# en_us key is mandatory as the last resort: without a match pyRevit gets
+# None instead of text (see tools/validate_manifests.py).
+title:
+  en_us: Create Package
+tooltip:
+  en_us: >
+    Creates a sheet package from an existing one: new sheets carrying the
+    source metadata, duplicated views renamed and given the chosen view
+    template. Sheet numbering and the view template are picked in dialogs;
+    the full plan is shown before the model is touched.
+author: BIM team
+min_revit_version: "2021"
+# context is deliberately not set — the default behaviour
+# (enabled while a document is open) is exactly what the tool needs.
+engine:
+  clean: true
