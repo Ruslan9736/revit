@@ -10,9 +10,6 @@ versions follow [Semantic Versioning](https://semver.org/).
   X/Y, and saves them as a selection set per floor. Revit greys out add-in buttons
   inside Edit Group, while Manage > Selection > Load still works there, so the set
   carries the result into the group.
-- **Tag Rooms**: tags the untagged rooms of the active plan and moves each tag to
-  its room reference. It handles rooms in groups and rooms of visible Revit links.
-  A tag hidden in the view still counts, so a room never gets a second tag.
 - **Joinery Views**: creates a set of sections, elevations, a callout and a 3D view
   for each selected element. Elevations are drawn from the sides that a probe grid
   measures as free, because the model does not record which side is the front.
